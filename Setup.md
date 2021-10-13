@@ -1,5 +1,3 @@
-# Setup
-
 To start you off, we've created a starter repository that gets much of the 
 tedious set-up stuff out of the way. The starter code handles Docker 
 configuration, some initial scripts, and other boilerplate.
