@@ -40,7 +40,151 @@ instructions below for your OS.
 
 ## Linux
 
-<!-- TODO: Linux steps -->
+This guide will assume you're using `apt` as your package manager.
+
+The first thing we need to do is install a couple packages that we'll need for
+the rest of the setup. Go ahead and run the following command in a Terminal
+(you may be prompted to enter your password):
+
+```shell
+sudo apt-get install apt-transport-https ca-certificates curl gnupg lsb-release python3 python3-pip
+```
+
+Most importantly, we have installed Python 3, which we'll use to run project 
+scripts, and curl, which we're going to use in the next step.
+
+Let's also install the Docker SDK for Python, which we're going to use later.
+
+```shell
+pip3 install docker
+```
+
+Next, we need to install Docker. The process of installing Docker on Linux 
+involves running a couple commands. For more explanation about what each of
+these do, you're welcome to check out the [Docker installation instructions](https://docs.docker.com/engine/install/ubuntu/).
+
+First, let's make sure we remove any existing old traces of Docker from your 
+machine. It might say that some of these packages weren't found; that's OK.
+
+```shell
+sudo apt-get remove docker docker-engine docker.io containerd runc
+```
+
+Now, let's download and run the Docker installation script:
+
+```shell
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+```
+
+And lastly, add your user to the docker group so that you can run docker commands
+without being a root user:
+
+```shell
+sudo groupadd docker
+sudo usermod -aG docker $USER
+newgrp docker
+```
+
+> You might feel inclined to replace `$USER` with your username; you don't 
+> have to do that. It's a variable!
+
+When that's done, try running the following commands as a sanity check:
+
+```shell
+docker --version
+python3 --version
+```
+
+The output should look something like this:
+
+![ubuntu output](assets/setup-ubuntu-versions.png)
+
+If that all looks good, you can proceed. If not, reach out on Slack and someone 
+will be happy to assist.
+
+Now you have Docker and Python installed, so you're finally ready to 
+build the Pathfinder Docker image! We host the official CMR Docker images in 
+the Docker Hub, which is a global registry where you can download images 
+without having to build them locally, which saves a lot of time and is one of 
+the best features of Docker. However, since this is a training project, we want 
+you to gain some exposure to building Docker images on your own. 
+
+Open a Terminal window and `cd` ("change directory") into the Pathfinder folder.
+If you followed the instructions and placed it on your Desktop, the command will
+be `cd ~/Desktop/Pathfinder`. If you run the command `ls`, it will list all the
+files in that folder. You'll notice that there's a folder called "docker"; as 
+you may have guessed, that's where we've placed the tools you'll need to build 
+the image.
+
+`cd` into the docker directory, and run `ls` again. You should see something 
+like this:
+
+![docker ls output](assets/setup-ubuntu-docker-dir.png)
+
+The relevant file here is `build.sh`. The other files are all used by Docker to 
+build the image. If you're curious, you're welcome to explore these files; they
+have been copiously commented to aid your understanding. For the purposes of 
+this guide, though, we just want to build the image. So, run the following 
+command in the Terminal:
+
+```shell
+./build.sh
+```
+
+You'll see something like the following output:
+
+![docker build output](assets/setup-ubuntu-docker-build.png)
+
+This process can take several minutes; be patient! If it fails, reach out to 
+someone on Slack and we'll be happy to help you.
+
+Once it's done, you'll have a fresh, steamy Pathfinder Docker image. 
+
+You might be wondering, what do we do with the image now that we've built it? 
+Well, in order to use it, we need to spin up a *container* on top of it to let 
+us interact with it. This container will also mount your Pathfinder directory 
+inside the image, so that you can share your project files with the image. Neat,
+right?
+
+> Don't worry too much if the concept of Docker containers, volumes, and images 
+> is confusing right now. There are a lot of resources online, especially the 
+> official Docker documentation, if you're still curious. However, for the 
+> purposes of this tutorial, you can continue following along without this 
+> background knowledge.
+
+We've included a script inside the Pathfinder project to spin up this container 
+for you. In the same Terminal you were using earlier to build the Docker image,
+run the following two commands:
+
+```shell
+cd ../scripts
+python3 pathfinder.py
+```
+
+You should see something like the following output:
+
+![pathfinder.py output](assets/setup-ubuntu-pathfinderpy.png)
+
+Behold! See how the output line starts with "cmr@..."?  It's running a Terminal 
+*inside* your Pathfinder Docker image! 
+
+As a sanity check, run the following command in this terminal:
+
+```shell
+xeyes
+```
+
+You should see a pair of eyes pop up on your screen.
+
+![eyes](assets/setup-ubuntu-eyes.png)
+
+You can close the eyes (because they do get creepy after a while) by doing 
+`Ctrl+C` in the terminal. You can also exit your Docker container's terminal 
+by running `Ctrl+D`. It will spit out an error message... just ignore it.
+
+If all that went well, awesome! You're ready to move on. If not, reach out to 
+someone on Slack and we'll be happy to assist.
 
 ## macOS
 
@@ -57,7 +201,13 @@ will need to install Python 3 on your Mac before proceeding.
 [Follow this guide](https://docs.python-guide.org/starting/install3/osx/) to 
 do so.
 
-Now that you have a proper version of Python installed, you can go ahead and 
+Let's also install the Docker SDK for Python, which we're going to use later.
+
+```shell
+pip3 install docker
+```
+
+Now that you have a proper Python setup, you can go ahead and 
 install Docker. [Follow these official instructions](https://docs.docker.com/desktop/mac/install/)
 to get Docker Desktop for macOS installed. Upon completion, verify that it's 
 installed by opening a Terminal and running:
@@ -99,7 +249,8 @@ should see the following output:
 
 ![XTerm command](assets/setup-macOS-access-control.png).
 
-Now you have Docker, Python, and XQuartz installed, so you're finally ready to build the Pathfinder Docker image! We host the official CMR Docker images in 
+Now you have Docker, Python, and XQuartz installed, so you're finally ready to 
+build the Pathfinder Docker image! We host the official CMR Docker images in 
 the Docker Hub, which is a global registry where you can download images 
 without having to build them locally, which saves a lot of time and is one of 
 the best features of Docker. However, since this is a training project, we want 
@@ -131,7 +282,7 @@ You'll see something like the following output:
 
 ![docker build output](assets/setup-macOS-docker-build.png)
 
-This process can take a few minutes; be patient! If it fails, reach out to 
+This process can take several minutes; be patient! If it fails, reach out to 
 someone on Slack and we'll be happy to help you.
 
 Once it's done, you'll have a fresh, steamy Pathfinder Docker image. 
@@ -176,12 +327,13 @@ You should see a pair of eyes pop up on your screen.
 
 You can close the eyes (because they do get creepy after a while) by doing 
 `Ctrl+C` in the terminal. You can also exit your Docker container's terminal 
-by running `Ctrl+C` again.
+by running `Ctrl+D`. It will spit out an error message... just ignore it.
 
 If all that went well, awesome! You're ready to move on. If not, reach out to 
 someone on Slack and we'll be happy to assist.
 
 ## Windows
 
-I don't have a Windows machine, so I'll do this later.
+TODO!
+
 <!-- TODO: Windows steps -->
