@@ -1,4 +1,4 @@
-* [Home](Home.md)
-* [Setup](Setup.md)
-* [ROS Fundamentals](ROS Fundamentals.md)
-* [More ROS](More ROS.md)
+* [Home](Home)
+* [Setup](Setup)
+* [ROS Fundamentals](ROS-Fundamentals)
+* [More ROS](More-ROS)

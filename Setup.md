@@ -332,6 +332,134 @@ someone on Slack and we'll be happy to assist.
 
 ## Windows
 
-TODO!
+To start off, we need to install Windows Subsystem for Linux (WSL) 2. You must 
+be running Windows 10, build 18362 or higher. If you aren't, you need to update, 
+or consider using an Ubuntu virtual machine and following the Linux setup instructions 
+above.
 
-<!-- TODO: Windows steps -->
+Start off by opening up a PowerShell window; **make sure you run as an administrator**. 
+In this window, run the following command:
+
+```sh
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+```
+
+Then, run the following command to enable the Virtual Machine Platform feature:
+
+```sh
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+```
+
+You must restart your computer after this step to finish WSL 2 setup.
+
+Now that WSL 2 is set up, you can install Docker Desktop for Windows. Go to
+https://hub.docker.com/editions/community/docker-ce-desktop-windows and click 
+"Get Docker Desktop." Then, follow the on-screen instructions from the installer.
+It will take several minutes. Once it's done, it'll have you log out and log 
+back in, and you'll be good to go!
+
+Next, we need to install Python 3 (if it's not installed already). Open up a 
+PowerShell window and run the following command:
+
+```shell
+python
+```
+
+If Python is already installed, it will just open up a Python shell. You can 
+exit by typing `Ctrl+Z` and Enter. Otherwise, it will open up a Microsoft Store 
+link to download Python. Go ahead and install it, and then try running the above 
+command again.
+
+Now, we need to set up X11 forwarding, so that we can see the GUI's within our 
+Docker container. To do that, download the latest version of [VcXSrv](https://github.com/ArcticaProject/vcxsrv/releases)
+and install it on your machine. Once it's installed, go to the Start menu and
+search for "XLaunch." Step through the resultant dialogs and keep the default 
+settings **except for** this page, where you must check "Disable access control:"
+
+![Disable access control](assets/setup-win-vcxsrv.png)
+
+It will then launch an X server! You can check if it's running by looking for the
+X icon in the system tray. 
+
+Now, you have Docker, Python, and an X server running, so you're finally ready to 
+build the Pathfinder Docker image! We host the official CMR Docker images in 
+the Docker Hub, which is a global registry where you can download images 
+without having to build them locally, which saves a lot of time and is one of 
+the best features of Docker. However, since this is a training project, we want 
+you to gain some exposure to building Docker images on your own. 
+
+Open a PowerShell window and `cd` ("change directory") into the Pathfinder folder.
+If you followed the instructions and placed it on your Desktop, the command will
+be `cd ~/Desktop/Pathfinder`. If you run the command `ls`, it will list all the
+files in that folder. You'll notice that there's a folder called "docker"; as 
+you may have guessed, that's where we've placed the tools you'll need to build 
+the image.
+
+`cd` into the docker directory, and run `ls` again. You should see something 
+like this:
+
+![docker ls output](assets/setup-macOS-docker-dir.png)
+
+The relevant file here is `build.sh`. The other files are all used by Docker to 
+build the image. If you're curious, you're welcome to explore these files; they
+have been copiously commented to aid your understanding. For the purposes of 
+this guide, though, we just want to build the image. So, run the following 
+command in the Terminal:
+
+```shell
+./build.sh
+```
+
+You'll see something like the following output:
+
+![docker build output](assets/setup-macOS-docker-build.png)
+
+This process can take several minutes; be patient! If it fails, reach out to 
+someone on Slack and we'll be happy to help you.
+
+Once it's done, you'll have a fresh, steamy Pathfinder Docker image. 
+
+You might be wondering, what do we do with the image now that we've built it? 
+Well, in order to use it, we need to spin up a *container* on top of it to let 
+us interact with it. This container will also mount your Pathfinder directory 
+inside the image, so that you can share your project files with the image. Neat,
+right?
+
+> Don't worry too much if the concept of Docker containers, volumes, and images 
+> is confusing right now. There are a lot of resources online, especially the 
+> official Docker documentation, if you're still curious. However, for the 
+> purposes of this tutorial, you can continue following along without this 
+> background knowledge.
+
+We've included a script inside the Pathfinder project to spin up this container 
+for you. In the same Terminal you were using earlier to build the Docker image,
+run the following two commands:
+
+```shell
+cd ../scripts
+python3 pathfinder.py
+```
+
+You should see something like the following output:
+
+![pathfinder.py output](assets/setup-macOS-pathfinderpy.png)
+
+Behold! See how the output line starts with "cmr@..."?  It's running a Terminal 
+*inside* your Pathfinder Docker image! 
+
+As a sanity check, run the following command in this terminal:
+
+```shell
+xeyes
+```
+
+You should see a pair of eyes pop up on your screen.
+
+![eyes](assets/setup-macOS-eyes.png)
+
+You can close the eyes (because they do get creepy after a while) by doing 
+`Ctrl+C` in the terminal. You can also exit your Docker container's terminal 
+by running `Ctrl+D`. It will spit out an error message... just ignore it.
+
+If all that went well, awesome! You're ready to move on. If not, reach out to 
+someone on Slack and we'll be happy to assist.
