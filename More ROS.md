@@ -1,4 +1,4 @@
-In the ROS Fundamentals module, we explored some fundamental ROS concepts, like 
+In [ROS Fundamentals](ROS-Fundamentals), we explored some fundamental ROS concepts, like 
 nodes and topics. In this module, we'll explore how to create ROS packages, using
 ROS launch files, and TODO: finish
 
@@ -113,4 +113,17 @@ complex node graph:
 
 ![ROS mimic graph](assets/ros-mimic.png)
 
+# Next Steps
 
+Now that you've completed [ROS Fundamentals](ROS-Fundamentals) and More ROS, you
+have a taste of what it's like to work with ROS. We've talked about packages, 
+nodes, and having nodes communicate via topics. We saw how to analyze nodes and 
+topics using analytic tools like RQT and some command-line tools. We even 
+synthesized all these ideas by creating a node that has one turtle mimic another.
+
+You might have noticed, though, that we did not write a single line of code. 
+In the next couple modules, we'll take a break from building the Pathfinder 
+project and take some time to learn a bit about C++ and Python, the two main 
+programming languages we use on Rover.
+
+Move onto the [Python](Python) module next.
