@@ -1,6 +1,6 @@
 In [ROS Fundamentals](ROS-Fundamentals), we explored some fundamental ROS concepts, like 
 nodes and topics. In this module, we'll explore how to create ROS packages, using
-ROS launch files, and TODO: finish
+ROS launch files, and then see how we can link up two nodes to create a new node.
 
 # Creating a ROS Package
 
