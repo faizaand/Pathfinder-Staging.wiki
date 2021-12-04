@@ -400,6 +400,44 @@ We have our first action server built in Python! Within this `callback` function
 go ahead and use your Python knowledge (and/or Google) to read the script file
 line-by-line and parse out the information into their own variables.
 
+In order to make sure we've done everything right, let's actually try to run
+the parser node. Open up a terminal window and open up the Pathfinder Docker 
+shell (`python3 scripts/pathfinder.py`). Then run `cd /Pathfinder` to go to
+the root of the project folder. Run the following command:
+
+```bash
+bash build.sh
+```
+
+You can open up this script if you're curious about what it does. It's just a 
+convenient script that runs a clean build of the ROS project. Once it's done,
+youc can start the ROS master by running:
+
+```bash
+roscore
+```
+
+> If you're working on Avocado, then you might have an error saying that the 
+> port is already in use. This is because ROS defaults to using port 11311, 
+> which might be in use by someone else on the computer. To get around that,
+> you need to change your port. Pick a different port (any number above 1024
+> will suffice). To set it, first run `export ROS_MASTER_URI=http://localhost:[PORT]`
+> and then run `roscore -p [PORT]` to tell ROS to use your chosen port.
+> **You MUST run that `export` command in every terminal window if you change the port!
+
+Now that the ROS master has started, open up another terminal, and run the
+following series of commands:
+
+```bash
+cd /Pathfinder/robot
+source devel/setup.bash
+rosrun turtle_scripting parser.py
+```
+
+The `source...` line tells ROS where to look for your node files, and the
+`rosrun...` command starts up the parser node. If all is well, nothing should
+happen. That's because we haven't sent any goals yet.
+
 Once you've done that, you can see that we have reached a roadblock: how do we
 actually *use* this data? Recall from the diagram above that the parser needs
 to talk to the runner after reading each line to tell the turtle where to go
